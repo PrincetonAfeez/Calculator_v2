@@ -19,3 +19,11 @@ class TokenType(Enum):
     COMMA = auto()
     EQUAL = auto()
     EOF = auto()
+
+
+@dataclass(frozen=True, slots=True)
+class Token:
+    type: TokenType
+    lexeme: str
+    position: int
+
