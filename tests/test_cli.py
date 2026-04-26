@@ -1,3 +1,5 @@
+"""Test the command-line interface for the calculator."""
+
 from __future__ import annotations
 
 from pathlib import Path
