@@ -1,3 +1,5 @@
+"""Test the parser for the calculator."""
+
 from __future__ import annotations
 
 import pytest
