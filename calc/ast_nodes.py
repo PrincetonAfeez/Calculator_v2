@@ -49,3 +49,10 @@ class BinaryOpNode(ASTNode):
     def accept(self, visitor: ASTVisitor[T]) -> T:
         return visitor.visit_binary(self)
 
+@dataclass(frozen=True, slots=True)
+class UnaryOpNode(ASTNode):
+    operator: Token
+    operand: ASTNode
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        return visitor.visit_unary(self)
