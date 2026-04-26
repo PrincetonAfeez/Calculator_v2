@@ -31,3 +31,12 @@ class HistoryManager:
             except OSError:
                 pass
 
+    def save(self) -> None:
+        if not self.save_enabled:
+            return
+        try:
+            lines = [f"{entry.source} => {entry.outcome}" for entry in self.entries[-500:]]
+            self.path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+        except OSError:
+            pass
+
