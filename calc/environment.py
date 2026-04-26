@@ -20,3 +20,42 @@ class UserFunction:
     parameters: list[str]
     body: ASTNode
 
+
+class Environment:
+    def __init__(self, precision: int = 28, angle_mode: str = "rad") -> None:
+        self.precision = precision
+        self.angle_mode = angle_mode
+        self.variables: dict[str, Decimal] = {"ans": Decimal("0")}
+        self.functions: dict[str, UserFunction] = {}
+
+    @property
+    def constants(self) -> dict[str, Decimal]:
+        return CONSTANTS
+
+    def get_variable(self, name: str, position: int | None = None) -> Decimal:
+        if name in self.variables:
+            return self.variables[name]
+        if name in self.constants:
+            return self.constants[name]
+        raise UndefinedVariableError(f"Undefined variable {name!r}.", position)
+
+    def set_variable(self, name: str, value: Decimal, position: int | None = None) -> None:
+        if name in self.constants:
+            raise EvaluationError(f"Cannot assign to constant {name!r}.", position)
+        self.variables[name] = value
+
+    def set_answer(self, value: Decimal) -> None:
+        self.variables["ans"] = value
+
+    def set_function(self, name: str, function: UserFunction, position: int | None = None) -> None:
+        if name in self.constants:
+            raise EvaluationError(f"Cannot define a function named {name!r}.", position)
+        self.functions[name] = function
+
+    def clear(self) -> None:
+        self.variables = {"ans": Decimal("0")}
+        self.functions.clear()
+
+    def visible_variables(self) -> dict[str, Decimal]:
+        return dict(self.variables)
+
