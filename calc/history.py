@@ -12,3 +12,11 @@ class HistoryEntry:
 def default_history_path() -> Path:
     return Path.home() / ".calc_history"
 
+
+class HistoryManager:
+    def __init__(self, path: Path | None = None, save_enabled: bool = True) -> None:
+        self.path = path or default_history_path()
+        self.save_enabled = save_enabled
+        self.entries: list[HistoryEntry] = []
+        self._load()
+
