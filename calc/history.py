@@ -47,3 +47,16 @@ class HistoryManager:
             f"{index}. {entry.source} => {entry.outcome}"
             for index, entry in enumerate(self.entries, start=1)
         )
+
+    def _load(self) -> None:
+        if not self.save_enabled or not self.path.exists():
+            return
+        try:
+            lines = self.path.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            return
+
+        for line in lines[-500:]:
+            source, separator, outcome = line.partition(" => ")
+            if separator:
+                self.entries.append(HistoryEntry(source=source, outcome=outcome))
