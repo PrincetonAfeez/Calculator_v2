@@ -39,3 +39,13 @@ class NumberNode(ASTNode):
     def accept(self, visitor: ASTVisitor[T]) -> T:
         return visitor.visit_number(self)
 
+
+@dataclass(frozen=True, slots=True)
+class BinaryOpNode(ASTNode):
+    left: ASTNode
+    operator: Token
+    right: ASTNode
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        return visitor.visit_binary(self)
+
