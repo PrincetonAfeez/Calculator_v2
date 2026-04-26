@@ -30,3 +30,25 @@ log(x), log(x, base), log10(x), log2(x)
 sin(x), cos(x), tan(x)
 """
 
+
+class REPL:
+    def __init__(self, session: CalculatorSession) -> None:
+        self.session = session
+        self.running = True
+
+    def run(self) -> int:
+        print(f"Calculator {__version__}. Type help for commands.")
+        while self.running:
+            try:
+                line = input("calc> ")
+            except KeyboardInterrupt:
+                print("\nInput canceled.")
+                continue
+            except EOFError:
+                print()
+                break
+
+            self._handle_line(line)
+
+        self.session.history.save()
+        return 0
