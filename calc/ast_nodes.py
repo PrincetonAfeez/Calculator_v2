@@ -73,3 +73,10 @@ class FunctionCallNode(ASTNode):
     def accept(self, visitor: ASTVisitor[T]) -> T:
         return visitor.visit_function_call(self)
 
+@dataclass(frozen=True, slots=True)
+class AssignmentNode(ASTNode):
+    name: str
+    expression: ASTNode
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        return visitor.visit_assignment(self)
