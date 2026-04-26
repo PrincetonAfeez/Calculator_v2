@@ -1,3 +1,5 @@
+"""Interactive Read-Eval-Print Loop."""
+
 from __future__ import annotations
 
 from calc import __version__
@@ -32,11 +34,15 @@ sin(x), cos(x), tan(x)
 
 
 class REPL:
+    """User-facing interactive calculator."""
+
     def __init__(self, session: CalculatorSession) -> None:
         self.session = session
         self.running = True
 
     def run(self) -> int:
+        """Start the REPL."""
+
         print(f"Calculator {__version__}. Type help for commands.")
         while self.running:
             try:
