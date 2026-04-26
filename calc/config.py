@@ -26,3 +26,21 @@ class CalcConfig:
 
 def default_config_path() -> Path:
     return Path.home() / ".calcrc"
+
+def load_config(path: Path | None = None) -> CalcConfig:
+    config_path = path or default_config_path()
+    config = CalcConfig()
+
+    if not config_path.exists():
+        return config
+
+    try:
+        raw = json.loads(config_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return config
+
+    if isinstance(raw, dict):
+        _apply_dict(config, raw)
+
+    config.validate()
+    return config
