@@ -52,3 +52,24 @@ class REPL:
 
         self.session.history.save()
         return 0
+
+    def _handle_line(self, line: str) -> None:
+        stripped = line.strip()
+        if not stripped:
+            return
+
+        command_output = self._handle_command(stripped)
+        if command_output is not None:
+            if command_output:
+                print(command_output)
+            return
+
+        try:
+            result = self.session.execute(stripped)
+        except CalcError as error:
+            print(error.render(stripped))
+            return
+
+        if result is not None and result.display:
+            print(result.display)
+
