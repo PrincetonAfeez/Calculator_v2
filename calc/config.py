@@ -44,3 +44,17 @@ def load_config(path: Path | None = None) -> CalcConfig:
 
     config.validate()
     return config
+
+def _apply_dict(config: CalcConfig, raw: dict[str, Any]) -> None:
+    if "precision" in raw:
+        try:
+            config.precision = int(raw["precision"])
+        except (TypeError, ValueError):
+            pass
+    if "angle_mode" in raw:
+        config.angle_mode = str(raw["angle_mode"]).lower()
+    if "output_format" in raw:
+        config.output_format = str(raw["output_format"]).lower()
+    if "save_history" in raw:
+        config.save_history = bool(raw["save_history"])
+
