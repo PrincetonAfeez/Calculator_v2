@@ -65,3 +65,11 @@ class VariableNode(ASTNode):
     def accept(self, visitor: ASTVisitor[T]) -> T:
         return visitor.visit_variable(self)
 
+@dataclass(frozen=True, slots=True)
+class FunctionCallNode(ASTNode):
+    name: str
+    arguments: list[ASTNode]
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        return visitor.visit_function_call(self)
+
