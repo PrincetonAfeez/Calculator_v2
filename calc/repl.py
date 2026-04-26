@@ -1,0 +1,32 @@
+from __future__ import annotations
+
+from calc import __version__
+from calc.engine import CalculatorSession
+from calc.errors import CalcError
+
+
+HELP_TEXT = """Available commands:
+help                  Show this help text
+history               Show previous calculations
+clear history         Clear saved and in-memory history
+vars                  List current variables
+clear                 Reset variables and user-defined functions
+set precision N       Set Decimal precision from 1 to 200
+set angle deg|rad     Toggle trigonometry mode
+set format auto|fixed|scientific
+quit / exit           Leave the calculator
+
+Examples:
+2 + 2 * 3
+x = 5
+f(x) = x^2 + 1
+f(10)
+sqrt(81) + gcd(54, 24)
+
+Built-in functions:
+abs(x), round(x, places), floor(x), ceil(x), sqrt(x), pow(x, y)
+min(...), max(...), factorial(n), gcd(a, b, ...)
+log(x), log(x, base), log10(x), log2(x)
+sin(x), cos(x), tan(x)
+"""
+
