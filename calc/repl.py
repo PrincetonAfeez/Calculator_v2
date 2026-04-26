@@ -101,3 +101,26 @@ class REPL:
             return self._handle_set_command(line)
 
         return None
+
+    def _handle_set_command(self, line: str) -> str:
+        parts = line.split()
+        if len(parts) != 3:
+            return "Usage: set precision N, set angle deg|rad, or set format auto|fixed|scientific."
+
+        _, key, value = parts
+        key = key.lower()
+
+        try:
+            if key == "precision":
+                self.session.set_precision(int(value))
+                return f"Precision set to {value}."
+            if key == "angle":
+                self.session.set_angle_mode(value)
+                return f"Angle mode set to {value.lower()}."
+            if key == "format":
+                self.session.set_output_format(value)
+                return f"Output format set to {value.lower()}."
+        except ValueError as error:
+            return str(error)
+
+        return "Unknown setting. Use precision, angle, or format."
