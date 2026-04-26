@@ -24,3 +24,10 @@ class ASTVisitor(Protocol[T]):
     def visit_function_definition(self, node: FunctionDefinitionNode) -> T: ...
 
 
+@dataclass(frozen=True, slots=True)
+class ASTNode:
+    position: int
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        raise NotImplementedError
+
