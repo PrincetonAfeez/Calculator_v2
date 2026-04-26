@@ -23,3 +23,11 @@ class HistoryManager:
     def add(self, source: str, outcome: str) -> None:
         self.entries.append(HistoryEntry(source=source, outcome=outcome))
 
+    def clear(self) -> None:
+        self.entries.clear()
+        if self.path.exists():
+            try:
+                self.path.unlink()
+            except OSError:
+                pass
+
