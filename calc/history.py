@@ -20,3 +20,6 @@ class HistoryManager:
         self.entries: list[HistoryEntry] = []
         self._load()
 
+    def add(self, source: str, outcome: str) -> None:
+        self.entries.append(HistoryEntry(source=source, outcome=outcome))
+
