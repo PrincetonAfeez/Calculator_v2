@@ -40,3 +40,10 @@ class HistoryManager:
         except OSError:
             pass
 
+    def format(self) -> str:
+        if not self.entries:
+            return "No history yet."
+        return "\n".join(
+            f"{index}. {entry.source} => {entry.outcome}"
+            for index, entry in enumerate(self.entries, start=1)
+        )
