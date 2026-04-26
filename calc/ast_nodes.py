@@ -56,3 +56,12 @@ class UnaryOpNode(ASTNode):
 
     def accept(self, visitor: ASTVisitor[T]) -> T:
         return visitor.visit_unary(self)
+
+
+@dataclass(frozen=True, slots=True)
+class VariableNode(ASTNode):
+    name: str
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        return visitor.visit_variable(self)
+
