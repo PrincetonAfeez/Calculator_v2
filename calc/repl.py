@@ -73,3 +73,31 @@ class REPL:
         if result is not None and result.display:
             print(result.display)
 
+    def _handle_command(self, line: str) -> str | None:
+        lower = line.lower()
+
+        if lower in {"quit", "exit"}:
+            self.running = False
+            return "Goodbye."
+
+        if lower == "help":
+            return HELP_TEXT
+
+        if lower == "history":
+            return self.session.history.format()
+
+        if lower in {"history clear", "clear history"}:
+            self.session.history.clear()
+            return "History cleared."
+
+        if lower == "vars":
+            return self.session.variable_listing()
+
+        if lower == "clear":
+            self.session.clear_environment()
+            return "Environment cleared."
+
+        if lower.startswith("set "):
+            return self._handle_set_command(line)
+
+        return None
