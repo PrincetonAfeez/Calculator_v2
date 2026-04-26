@@ -9,3 +9,6 @@ class HistoryEntry:
     source: str
     outcome: str
 
+def default_history_path() -> Path:
+    return Path.home() / ".calc_history"
+
