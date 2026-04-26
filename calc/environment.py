@@ -14,3 +14,9 @@ CONSTANTS: dict[str, Decimal] = {
     "inf": Decimal("Infinity"),
 }
 
+
+@dataclass(slots=True)
+class UserFunction:
+    parameters: list[str]
+    body: ASTNode
+
