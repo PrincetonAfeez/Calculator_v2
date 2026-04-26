@@ -23,3 +23,6 @@ class CalcConfig:
             self.angle_mode = "rad"
         if self.output_format not in VALID_OUTPUT_FORMATS:
             self.output_format = "auto"
+
+def default_config_path() -> Path:
+    return Path.home() / ".calcrc"
