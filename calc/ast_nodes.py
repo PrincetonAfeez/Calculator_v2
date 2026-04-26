@@ -80,3 +80,13 @@ class AssignmentNode(ASTNode):
 
     def accept(self, visitor: ASTVisitor[T]) -> T:
         return visitor.visit_assignment(self)
+
+@dataclass(frozen=True, slots=True)
+class FunctionDefinitionNode(ASTNode):
+    name: str
+    parameters: list[str]
+    body: ASTNode
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        return visitor.visit_function_definition(self)
+
