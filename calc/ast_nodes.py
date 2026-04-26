@@ -31,3 +31,11 @@ class ASTNode:
     def accept(self, visitor: ASTVisitor[T]) -> T:
         raise NotImplementedError
 
+@dataclass(frozen=True, slots=True)
+class NumberNode(ASTNode):
+
+    value: Decimal
+
+    def accept(self, visitor: ASTVisitor[T]) -> T:
+        return visitor.visit_number(self)
+
