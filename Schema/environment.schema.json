@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/calculator-v2/environment.schema.json",
+  "title": "Calculator Environment Snapshot",
+  "description": "Schema for a serializable snapshot of variables, constants, and user-defined functions.",
+  "type": "object",
+  "required": ["precision", "angle_mode", "variables", "functions"],
+  "$defs": {
+    "decimal": {
+      "oneOf": [
+        { "type": "string", "pattern": "^-?(Infinity|NaN|\\d+(\\.\\d+)?([eE][+-]?\\d+)?)$" },
+        { "type": "number" }
+      ]
+    },
+    "identifierMapDecimal": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+      "additionalProperties": { "$ref": "#/$defs/decimal" }
+    },
+    "userFunction": {
+      "type": "object",
+      "required": ["parameters", "body"],
+      "properties": {
+        "parameters": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+          "uniqueItems": true
+        },
+        "body": { "$ref": "ast-node.schema.json" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "precision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 28
+    },
+    "angle_mode": {
+      "type": "string",
+      "enum": ["rad", "deg"],
+      "default": "rad"
+    },
+    "variables": {
+      "$ref": "#/$defs/identifierMapDecimal",
+      "default": { "ans": "0" }
+    },
+    "constants": {
+      "$ref": "#/$defs/identifierMapDecimal",
+      "readOnly": true
+    },
+    "functions": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+      "additionalProperties": { "$ref": "#/$defs/userFunction" },
+      "default": {}
+    }
+  },
+  "additionalProperties": false
+}
