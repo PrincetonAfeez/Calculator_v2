@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/calculator-v2/ast-node.schema.json",
+  "title": "Calculator AST Node",
+  "description": "Serializable schema for calculator AST nodes. The app uses dataclasses; node_type is included for clean JSON serialization.",
+  "$defs": {
+    "decimal": {
+      "description": "Decimal values are best serialized as strings to preserve precision, but numbers are accepted for simple cases.",
+      "oneOf": [
+        { "type": "string", "pattern": "^-?(Infinity|NaN|\\d+(\\.\\d+)?([eE][+-]?\\d+)?)$" },
+        { "type": "number" }
+      ]
+    },
+    "token": {
+      "$ref": "token.schema.json"
+    },
+    "base": {
+      "type": "object",
+      "required": ["node_type", "position"],
+      "properties": {
+        "node_type": { "type": "string" },
+        "position": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "node": {
+      "oneOf": [
+        { "$ref": "#/$defs/numberNode" },
+        { "$ref": "#/$defs/binaryOpNode" },
+        { "$ref": "#/$defs/unaryOpNode" },
+        { "$ref": "#/$defs/variableNode" },
+        { "$ref": "#/$defs/functionCallNode" },
+        { "$ref": "#/$defs/assignmentNode" },
+        { "$ref": "#/$defs/functionDefinitionNode" }
+      ]
+    },
+    "numberNode": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["node_type", "position", "value"],
+          "properties": {
+            "node_type": { "const": "NumberNode" },
+            "position": { "type": "integer", "minimum": 0 },
+            "value": { "$ref": "#/$defs/decimal" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "binaryOpNode": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["node_type", "position", "left", "operator", "right"],
+          "properties": {
+            "node_type": { "const": "BinaryOpNode" },
+            "position": { "type": "integer", "minimum": 0 },
+            "left": { "$ref": "#/$defs/node" },
+            "operator": { "$ref": "#/$defs/token" },
+            "right": { "$ref": "#/$defs/node" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "unaryOpNode": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["node_type", "position", "operator", "operand"],
+          "properties": {
+            "node_type": { "const": "UnaryOpNode" },
+            "position": { "type": "integer", "minimum": 0 },
+            "operator": { "$ref": "#/$defs/token" },
+            "operand": { "$ref": "#/$defs/node" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "variableNode": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["node_type", "position", "name"],
+          "properties": {
+            "node_type": { "const": "VariableNode" },
+            "position": { "type": "integer", "minimum": 0 },
+            "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "functionCallNode": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["node_type", "position", "name", "arguments"],
+          "properties": {
+            "node_type": { "const": "FunctionCallNode" },
+            "position": { "type": "integer", "minimum": 0 },
+            "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+            "arguments": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/node" }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "assignmentNode": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["node_type", "position", "name", "expression"],
+          "properties": {
+            "node_type": { "const": "AssignmentNode" },
+            "position": { "type": "integer", "minimum": 0 },
+            "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+            "expression": { "$ref": "#/$defs/node" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "functionDefinitionNode": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["node_type", "position", "name", "parameters", "body"],
+          "properties": {
+            "node_type": { "const": "FunctionDefinitionNode" },
+            "position": { "type": "integer", "minimum": 0 },
+            "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+            "parameters": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+              "uniqueItems": true
+            },
+            "body": { "$ref": "#/$defs/node" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "$ref": "#/$defs/node"
+}

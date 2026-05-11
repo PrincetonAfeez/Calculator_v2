@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/calculator-v2/config.schema.json",
+  "title": "Calculator Runtime Config",
+  "description": "Schema for the calculator JSON config file, such as ~/.calcrc.",
+  "type": "object",
+  "properties": {
+    "precision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 28
+    },
+    "angle_mode": {
+      "type": "string",
+      "enum": ["rad", "deg"],
+      "default": "rad"
+    },
+    "output_format": {
+      "type": "string",
+      "enum": ["auto", "fixed", "scientific"],
+      "default": "auto"
+    },
+    "save_history": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}

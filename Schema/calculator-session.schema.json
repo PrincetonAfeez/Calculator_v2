@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/calculator-v2/calculator-session.schema.json",
+  "title": "Calculator Session Snapshot",
+  "description": "Optional wrapper schema for exporting a complete calculator session.",
+  "type": "object",
+  "required": ["config", "environment", "history"],
+  "properties": {
+    "config": {
+      "$ref": "config.schema.json"
+    },
+    "environment": {
+      "$ref": "environment.schema.json"
+    },
+    "history": {
+      "type": "array",
+      "items": { "$ref": "history-entry.schema.json" },
+      "default": []
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,105 @@
+Core Arithmetic
+
+Addition, subtraction, multiplication, division, modulo, integer division, exponentiation
+Operator precedence (PEMDAS) with full parenthetical grouping
+Unary plus and minus (-5, +3, -(2+3))
+Decimal arithmetic using decimal.Decimal for precision (no floating-point drift)
+Negative number handling throughout
+
+Expression Parsing (Hand-Built)
+
+Custom tokenizer that walks the input character by character
+Recursive-descent parser producing an Abstract Syntax Tree
+Tree-walking evaluator using the Visitor pattern
+Clear separation: Lexer → Parser → Evaluator (three distinct modules)
+No use of eval() — demonstrates real parsing understanding
+
+Built-In Math Functions
+
+abs, round, floor, ceil
+sqrt, pow, min, max
+factorial, gcd
+Logarithms: log (natural), log10, log2
+Trig: sin, cos, tan with degree/radian mode toggle
+
+Constants
+
+pi, e, tau, inf
+ans — automatically holds the last result
+
+Variables & Basic Functions
+
+Variable assignment: x = 5, recall with x + 3
+Simple user-defined functions: f(x) = x^2 + 1
+Scoped evaluation using dictionary-based environments
+
+Number Formats
+
+Integer, decimal, scientific notation input (3.14e-2)
+Hex, binary, octal literals (0xFF, 0b1010, 0o77)
+Output formatting: auto, fixed precision, scientific
+Configurable decimal precision
+
+Error Handling
+
+Custom exception hierarchy: CalcError → LexerError, ParseError, EvaluationError, DivisionByZeroError, UndefinedVariableError
+Every error carries source position for useful messages
+Caret-style error display pointing to the problem: 3 + * 5 shows ^ under the *
+Division by zero caught cleanly, not a Python traceback
+Graceful recovery — a bad expression never kills the REPL
+
+REPL (Read-Eval-Print Loop)
+
+Interactive prompt using standard input()
+help command with function documentation
+history command showing previous calculations
+vars command listing defined variables
+clear command to reset environment
+quit / exit to leave cleanly
+Ctrl+C cancels input without crashing
+Ctrl+D exits gracefully
+
+CLI Modes
+
+Interactive REPL when run with no arguments
+Single expression mode: python -m calc "2 + 2"
+Script mode: python -m calc -f script.calc runs a file of expressions
+Pipe mode: echo "3*4" | python -m calc (auto-detected)
+--help, --version, --precision N flags via argparse
+
+History & Session
+
+In-memory history list accessible via the history command
+Optional save to ~/.calc_history as plain text between sessions
+Clear history command
+
+Configuration
+
+Simple JSON config file at ~/.calcrc
+Configurable defaults: precision, angle mode (deg/rad), output format
+Runtime toggles: set precision 10, set angle deg
+
+Object-Oriented Architecture
+
+Clean class-based design with single-responsibility modules
+Token and TokenType — lexer output
+ASTNode base class with subclasses (NumberNode, BinOpNode, UnaryOpNode, FunctionCallNode, VariableNode)
+Lexer, Parser, Evaluator, Environment, REPL as distinct classes
+Formatter class with strategy methods for different output styles
+
+Testing (Critical for Six-Month Level)
+
+pytest test suite with ≥80% coverage
+Unit tests for lexer, parser, evaluator, formatter
+Integration tests for the full pipeline
+Edge case tests: division by zero, overflow, empty input, invalid syntax
+Parametrized tests using @pytest.mark.parametrize
+
+Code Quality
+
+Type hints on all public functions
+Google-style docstrings
+Modules organized under a clean package structure
+No circular imports
+pyproject.toml for packaging
+.gitignore doing its job (no __pycache__ committed)
